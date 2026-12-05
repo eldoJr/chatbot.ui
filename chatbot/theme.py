@@ -97,11 +97,20 @@ _CSS = """
 .st-key-suggest button { min-height: 3.25rem; padding-inline: 1.1rem; justify-content: flex-start; }
 /* Sidebar rows: one left edge for group labels, chats and menu items */
 :is(.st-key-chat_list, .st-key-side_menu) button {
-  justify-content: flex-start; text-align: start; padding: 0.45rem 0.75rem; min-height: 2.4rem;
+  justify-content: flex-start; text-align: start; padding: 0.3rem 0.65rem; min-height: 2rem;
 }
 .st-key-chat_list button p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Streamlit pulls markdown blocks up by 1rem, so the label adds that back below itself */
 .rp-group { font-size: 0.78rem; opacity: 0.6; margin: 0.9rem 0 calc(1rem + 0.3rem); padding-inline: 0.75rem; }
+
+/* Exception to the rule above: Streamlit has no option for the sidebar toggle icon,
+   so these rules name its two toggle buttons. If an upgrade renames them, Streamlit's
+   default arrow comes back and nothing else breaks. */
+:is([data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"]) [data-testid="stIconMaterial"] {
+  display: inline-block; width: 20px; height: 20px; font-size: 0; background: currentColor;
+  -webkit-mask: var(--rp-sidebar-icon) center / 20px 20px no-repeat; mask: var(--rp-sidebar-icon) center / 20px 20px no-repeat;
+}
+[data-testid="stSidebarCollapseButton"] { visibility: visible !important; } /* always visible, not only on hover */
 
 .rp-typing { display: inline-flex; gap: 0.3rem; padding: 0.6rem 0; }
 .rp-typing i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: currentColor; opacity: 0.35; }
@@ -116,7 +125,9 @@ _CSS = """
 
 
 def inject_css(mode: str) -> None:
-    tokens = f":root {{ --rp-accent: {accent(mode)}; }}"
+    sidebar_icon = base64.b64encode((ASSETS / "sidebar.svg").read_bytes()).decode()
+    tokens = (f":root {{ --rp-accent: {accent(mode)}; "
+              f'--rp-sidebar-icon: url("data:image/svg+xml;base64,{sidebar_icon}"); }}')
     if mode == "dark":
         # Streamlit draws primary-button text in white, which is unreadable on the cream
         # brand colour, so the two primary buttons get dark text in dark mode.
