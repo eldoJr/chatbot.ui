@@ -3,3 +3,4 @@ openai>=1.50
 python-dotenv>=1.0
 pypdf>=4.0
 pandas>=2.0
+toml>=0.10

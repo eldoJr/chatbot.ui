@@ -42,3 +42,11 @@ def usage_stats(df: pd.DataFrame) -> dict:
         "avg_reply_words": int(replies["words"].mean()) if not replies.empty else 0,
         "per_day": per_day.rename("messages"),
     }
+
+
+def last_days(per_day: pd.Series, days: int) -> pd.DataFrame:
+    """Message counts for each of the last `days` days, oldest first, zero-filled."""
+    end = pd.Timestamp.now(tz="UTC").tz_convert(None).normalize()
+    index = pd.date_range(end - pd.Timedelta(days=days - 1), end, freq="D")
+    counts = per_day.reindex(index, fill_value=0)
+    return pd.DataFrame({"day": index.strftime("%a"), "messages": counts.to_numpy()})

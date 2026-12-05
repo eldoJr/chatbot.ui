@@ -1,10 +1,28 @@
-[theme]
-base = "dark"
-primaryColor = "#2dd4bf"
-backgroundColor = "#121216"
-secondaryBackgroundColor = "#18181d"
-textColor = "#f4f4f5"
-font = "sans serif"
+# The [theme] tables below are Replay's dark theme, used on first load.
+# chatbot/theme.py reads them and derives the light theme from them.
 
 [client]
 toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#f2f0e7"
+backgroundColor = "#0e0e11"
+secondaryBackgroundColor = "#1b1b21"
+textColor = "#f2f0e7"
+linkColor = "#5eead4"
+borderColor = "#2c2c34"
+showWidgetBorder = true
+codeBackgroundColor = "#16161b"
+font = "Urbanist:https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap"
+headingFont = "Urbanist:https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap"
+headingFontWeights = 600
+baseRadius = "12px"
+buttonRadius = "full"
+showSidebarBorder = true
+chartCategoricalColors = ["#5eead4"]
+
+[theme.sidebar]
+backgroundColor = "#141418"
+secondaryBackgroundColor = "#1f1f26"
+borderColor = "#2a2a31"
